@@ -41,3 +41,10 @@ def go(process, part1, part2):
         results.append(r)
 
     return results
+
+def test(process, part1, part2, expected):
+    res = go(process, part1, part2)
+
+    for a, b in zip(res, expected):
+        if b is not None:
+            assert a == b, f"Expected: {b} -- Actual: {a}"
