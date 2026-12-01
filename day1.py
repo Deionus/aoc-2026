@@ -28,7 +28,24 @@ def part1(input):
 
 
 def part2(input):
-    return 0
+    d = {}
+    for item in input:
+        if item not in d:
+            d[item] = 1
+        else:
+            d[item] += 1
+
+    s = sorted(d.values())
+    m1 = s[0]
+    m2 = s[1]
+    m3 = s[2]
+
+    t = 1
+    for k, v in d.items():
+        if v == m1 or v == m2 or v == m3:
+            t *= k
+
+    return t
 
 
 go(process, part1, part2)
