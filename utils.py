@@ -6,8 +6,8 @@ ADJ_4 = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
 
 def o():
-    text = open(f"inputs/{sys.argv[0][:-3]}.txt", "r").read()
-    return text
+    with open(f"inputs/{sys.argv[0][:-3]}.txt", "r") as f:
+        return f.read()
 
 
 def default_grid(grid, default):

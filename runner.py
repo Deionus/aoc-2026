@@ -8,8 +8,11 @@ def go(process, part1, part2):
     actual = sys.argv[0][:-3]
     test = actual.replace("day", "test")
 
-    actual = open(f"inputs/{actual}.txt", "r").read().strip("\n")
-    test = open(f"inputs/{test}.txt", "r").read().strip("\n")
+    with open(f"inputs/{actual}.txt", "r") as f:
+        actual = f.read().strip("\n")
+
+    with open(f"inputs/{test}.txt", "r") as f:
+        test = f.read().strip("\n")
 
     processed_test = process(test)
     processed_actual = process(actual)
