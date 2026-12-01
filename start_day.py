@@ -1,5 +1,6 @@
-import requests
 import sys
+
+import requests
 
 YEAR = 2026
 day = sys.argv[1]
@@ -15,6 +16,6 @@ with open(f"inputs/day{day}.txt", "w") as f:
 with open(f"inputs/test{day}.txt", "w") as f:
     pass # create empty file
 
-template = open(f"template.py", "r").read()
+template = open("template.py", "r").read()
 with open(f"day{day}.py", "w") as f:
     f.write(template)

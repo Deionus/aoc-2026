@@ -1,5 +1,6 @@
 import sys
 
+
 def go(process, part1, part2):
     test_only = "--test" in sys.argv
     no_test = "--no-test" in sys.argv

@@ -1,5 +1,5 @@
-import sys, collections
-
+import collections
+import sys
 
 ADJ_8 = ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0,1), (1,-1), (1,0), (1,1))
 ADJ_4 = ((-1, 0), (1, 0), (0, -1), (0, 1))
