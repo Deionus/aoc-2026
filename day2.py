@@ -9,42 +9,26 @@ def process(input: str):
 
 def part1(input):
     order = "roygbv"
-
-    pos = 0
     distance = 0
-
     for next in input:
-        pos += 1
         distance += 1
-
-        if pos >= len(order):
-            pos = pos % len(order)
-
-        while order[pos] != next:
-            pos += 1
+        while order[distance % len(order)] != next:
             distance += 1
-
-            if pos >= len(order):
-                pos = pos % len(order)
 
     return distance
 
 
 def part2(input):
     d = defaultdict(int)
-
     for c in input:
         d[c] += 1
 
     new = ""
-
     for c in "rvbgyo":
         if d[c] > 0:
             new += c * d[c]
 
-    res = part1(new)
-
-    return res
+    return part1(new)
 
 
 go(process, part1, part2)
