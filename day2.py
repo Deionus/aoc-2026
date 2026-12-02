@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from runner import go
 
 
@@ -29,7 +31,20 @@ def part1(input):
 
 
 def part2(input):
-    return 0
+    d = defaultdict(int)
+
+    for c in input:
+        d[c] += 1
+
+    new = ""
+
+    for c in "rvbgyo":
+        if d[c] > 0:
+            new += c * d[c]
+
+    res = part1(new)
+
+    return res
 
 
 go(process, part1, part2)
