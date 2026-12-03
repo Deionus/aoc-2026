@@ -39,7 +39,7 @@ def part2(input):
     tree_set = set(input)
     tree_list = input
 
-    seen = []
+    squares = 0
     for t in range(len(tree_list)-1):
         for n in range(t+1, len(tree_list)):
             tree = tree_list[t]
@@ -48,15 +48,14 @@ def part2(input):
             distance_x = next_tree[0] - tree[0]
             distance_y = next_tree[1] - tree[1]
 
-            tree_3 = (tree[0]+distance_y, tree[1]-distance_x)
-            tree_4 = (next_tree[0]+distance_y, next_tree[1]-distance_x)
-            
-            if tree_3 in tree_set and tree_4 in tree_set:
-                new_square = {tree, next_tree, tree_3, tree_4}
-                if not new_square in seen:
-                    seen.append(new_square)
+            # tree should always be top-left. next_tree should always be top right.
+            if distance_x < 1:
+                continue
 
-    return len(seen)
+            if (tree[0]+distance_y, tree[1]-distance_x) in tree_set and (next_tree[0]+distance_y, next_tree[1]-distance_x) in tree_set:
+                squares += 1
+
+    return squares
 
 
 go(process, part1, part2)
