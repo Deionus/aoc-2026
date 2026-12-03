@@ -36,7 +36,27 @@ def part1(input):
 
 
 def part2(input):
-    return 0
+    tree_set = set(input)
+    tree_list = input
+
+    seen = []
+    for t in range(len(tree_list)-1):
+        for n in range(t+1, len(tree_list)):
+            tree = tree_list[t]
+            next_tree = tree_list[n]
+
+            distance_x = next_tree[0] - tree[0]
+            distance_y = next_tree[1] - tree[1]
+
+            tree_3 = (tree[0]+distance_y, tree[1]-distance_x)
+            tree_4 = (next_tree[0]+distance_y, next_tree[1]-distance_x)
+            
+            if tree_3 in tree_set and tree_4 in tree_set:
+                new_square = {tree, next_tree, tree_3, tree_4}
+                if not new_square in seen:
+                    seen.append(new_square)
+
+    return len(seen)
 
 
 go(process, part1, part2)
