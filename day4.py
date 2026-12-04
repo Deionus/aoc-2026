@@ -1,4 +1,5 @@
 import textwrap
+from itertools import zip_longest
 
 from runner import go
 
@@ -9,12 +10,7 @@ def process(input: str):
 
 def count_instructions(barcode: str):
     for l in range(1, len(barcode)):
-        w = [s.ljust(l, "?") for s in textwrap.wrap(barcode, l)]
-        w = [list(s) for s in w]
-        w = list(zip(*w))
-        w = ["".join(a).replace("?", "") for a in w]
-
-        if all(len(set(s)) < 2 for s in w):
+        if all(len(set(s)) < 2 for s in ["".join(a).replace("?", "") for a in list(zip_longest(*textwrap.wrap(barcode, l), fillvalue="?"))]):
             return l
 
     return len(barcode)
@@ -29,4 +25,3 @@ def part2(input):
 
 
 go(process, part1, part2)
-
