@@ -14,3 +14,4 @@ def part2(input):
 
 
 go(process, part1, part2)
+# test(process, part1, part2, [None, None, None, None])
