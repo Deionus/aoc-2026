@@ -1,9 +1,21 @@
 import sys
+import time
+from contextlib import contextmanager
+
+
+@contextmanager
+def timer(label):
+    start = time.perf_counter_ns()
+    try:
+        yield
+    finally:
+        elapsed_ms = (time.perf_counter_ns() - start) / 1_000_000
+        print(f"{label} completed in {elapsed_ms:.5f}ms")
 
 
 def go(process, part1, part2):
-    test_only = "--test" in sys.argv
-    no_test = "--no-test" in sys.argv
+    run_tests = "--no-test" not in sys.argv
+    run_actual = "--test" not in sys.argv
 
     actual = sys.argv[0][:-3]
     test = actual.replace("day", "test")
@@ -14,36 +26,44 @@ def go(process, part1, part2):
     with open(f"inputs/{test}.txt", "r") as f:
         test = f.read().strip("\n")
 
-    processed_test = process(test)
-    processed_actual = process(actual)
+    if run_tests:
+        processed_test = process(test)
+
+    if run_actual:
+        processed_actual = process(actual)
 
     results = []
 
-    if not no_test:
-        print("Part1 - Test")
-        r = part1(processed_test)
+    if run_tests:
+        with timer("Part1 - Test"):
+            r = part1(processed_test)
+
         print(r)
         results.append(r)
     
-    if not test_only:
-        print("Part1 - Actual")
-        r = part1(processed_actual)
+    if run_actual:
+        with timer("Part1 - Actual"):
+            r = part1(processed_actual)
+
         print(r)
         results.append(r)
 
-    if not no_test:
-        print("Part2 - Test")
-        r = part2(processed_test)
+    if run_tests:
+        with timer("Part2 - Test"):
+            r = part2(processed_test)
+        
         print(r)
         results.append(r)
     
-    if not test_only:
-        print("Part2 - Actual")
-        r = part2(processed_actual)
+    if run_actual:
+        with timer("Part2 - Actual"):
+            r = part2(processed_actual)
+
         print(r)
         results.append(r)
 
     return results
+
 
 def test(process, part1, part2, expected):
     res = go(process, part1, part2)
