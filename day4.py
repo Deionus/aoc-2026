@@ -1,7 +1,7 @@
 import textwrap
 from itertools import zip_longest
 
-from runner import go
+from lib.runner import go
 
 
 def process(input: str):

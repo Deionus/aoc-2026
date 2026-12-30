@@ -1,7 +1,7 @@
 from collections import defaultdict
 
-from runner import go
-from utils import ADJ_4
+from lib.runner import go
+from lib.utils import ADJ_4
 
 
 def process(input: str):

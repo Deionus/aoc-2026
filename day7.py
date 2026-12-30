@@ -1,4 +1,6 @@
-from runner import go
+from collections import defaultdict
+
+from lib.runner import go
 
 
 def process(input: str):

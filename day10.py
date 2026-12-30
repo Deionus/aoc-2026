@@ -1,5 +1,5 @@
-from runner import go
-from utils import ADJ_4, default_grid
+from lib.runner import go
+from lib.utils import ADJ_4, default_grid
 
 PATH = "."
 CRYSTAL = "#"

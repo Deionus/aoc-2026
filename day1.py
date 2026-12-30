@@ -2,7 +2,7 @@ import heapq
 from collections import defaultdict
 from math import prod
 
-from runner import go
+from lib.runner import go
 
 
 def process(input: str):

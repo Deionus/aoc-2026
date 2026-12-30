@@ -1,5 +1,5 @@
-from runner import go
-from utils import default_grid
+from lib.runner import go
+from lib.utils import default_grid
 
 OBSTRUCTION = "#"
 DAMAGED_TRACE = "."
