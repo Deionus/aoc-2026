@@ -17,7 +17,7 @@ with open(f"inputs/day{day}.txt", "w") as f:
 with open(f"inputs/test{day}.txt", "w") as f:
     pass # create empty file
 
-with open("template.py", "r") as f: 
+with open("lib/template.py", "r") as f: 
     template = f.read()
 
 with open(f"day{day}.py", "w") as f:
