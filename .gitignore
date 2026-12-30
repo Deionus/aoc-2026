@@ -5,3 +5,4 @@ __pycache__
 cookie.txt
 graph.txt
 graph2.txt
+.DS_Store
